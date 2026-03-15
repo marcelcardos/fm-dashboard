@@ -1,0 +1,21 @@
+// ========== data_query.ts ==========
+
+export const BQ_QUERY_ROTAS = (
+  siteId: string,
+  routeType: string,
+  routeId: number
+): string => `
+SELECT
+    SIT_SITE_ID
+  , DATE(SHP_DESTINATION_ETA_DTTM) AS DT_REF
+  , CONCAT(SHP_LG_ROUTE_ID, SHP_LG_SEQUENCE) AS CHAVE
+  , SHP_DESTINATION_ETA_DTTM
+  , COALESCE(SHP_TOTAL_PACKAGES_DROPOFF_AMT, 0) AS DROPOFF
+  , COALESCE(SHP_TOTAL_PACKAGES_PICKUP_AMT, 0) AS PICKUP
+FROM \`meli-bi-data.WHOWNER.BT_SHP_OC_LH_ROUTES\`
+WHERE
+    SIT_SITE_ID = '${siteId}'
+  AND SHP_LG_ROUTE_STATUS NOT IN ('CANCELED')
+  AND SHP_ROUTE_TYPE = '${routeType}'
+  AND SHP_LG_ROUTE_ID = ${routeId}
+`;
